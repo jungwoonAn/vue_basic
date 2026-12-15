@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>Vue 클릭 인자 전달</title>
+
+  <!-- Vue CDN -->
+  <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+</head>
+<body>
+
+  <div id="app">
+
+    <h2>인자 전달 예제</h2>
+
+    <!-- 1. 버튼마다 다른 값 전달 -->
+    <button @click="showName('홍길동')">홍길동</button>
+    <button @click="showName('김철수')">김철수</button>
+
+    <!-- 2. 결과 출력 -->
+    <p>선택한 이름: {{ name }}</p>
+
+  </div>
+
+  <script>
+    const { createApp } = Vue;
+
+    createApp({
+      data() {
+        return {
+          name: ""
+        };
+      },
+      methods: {
+        // 3. 인자 받아서 처리
+        showName(value) {
+          this.name = value; // 클릭한 값 저장
+        }
+      }
+    }).mount("#app");
+
+  </script>
+
+</body>
+</html>

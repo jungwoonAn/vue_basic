@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>Vue 입력 & 이벤트</title>
+
+  <!-- Vue CDN -->
+  <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+</head>
+<body>
+
+  <div id="app">
+
+    <h2>이름 변경하기</h2>
+
+    <!-- 1. v-model : 입력값 ↔ data 연결 -->
+    <input v-model="name" placeholder="이름 입력">
+
+    <!-- 2. data 출력 -->
+    <p>입력한 이름: {{ name }}</p>
+
+    <!-- 3. @click : 버튼 클릭 이벤트 -->
+    <button @click="changeName">이름 바꾸기</button>
+
+  </div>
+
+  <script>
+    const { createApp } = Vue;
+
+    createApp({
+      data() {
+        return {
+          name: "홍길동"
+        };
+      },
+      methods: {
+        // 4. 버튼 클릭 시 실행
+        changeName() {
+          this.name = "김철수"; // 값 변경 → 화면 자동 변경
+        }
+      }
+    }).mount("#app");
+
+  </script>
+
+</body>
+</html>

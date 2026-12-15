@@ -1,0 +1,57 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>Vue computed 예제</title>
+
+  <!-- Vue CDN -->
+  <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+</head>
+<body>
+
+  <div id="app">
+
+    <h2>검색 기능</h2>
+
+    <!-- 1. 입력값 연결 -->
+    <input v-model="keyword" placeholder="검색어 입력">
+
+    <!-- 2. 필터된 결과 출력 -->
+    <ul>
+      <li v-for="item in filteredList" :key="item.id">
+        {{ item.name }}
+      </li>
+    </ul>
+
+  </div>
+
+  <script>
+    const { createApp } = Vue;
+
+    createApp({
+      data() {
+        return {
+          keyword: "",
+          // 3. 원본 데이터
+          list: [
+            { id: 1, name: "김치" },
+            { id: 2, name: "불고기" },
+            { id: 3, name: "계란말이" }
+          ]
+        };
+      },
+      // 4. computed : 데이터 가공 (검색)
+      computed: {
+        filteredList() {
+          return this.list.filter(item =>
+            item.name.includes(this.keyword)
+          );
+        }
+      }
+    }).mount("#app");
+
+  </script>
+
+</body>
+</html>

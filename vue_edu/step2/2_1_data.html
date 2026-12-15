@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>Vue data 예제</title>
+
+  <!-- 1. Vue CDN -->
+  <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+</head>
+<body>
+
+  <!-- 2. Vue 영역 -->
+  <div id="app">
+    
+    <!-- 3. data 값 화면 출력 -->
+    <h2>{{ name }}</h2>
+    <p>나이: {{ age }}</p>
+
+  </div>
+
+  <script>
+    const { createApp } = Vue;
+
+    createApp({
+      // 4. data : 상태 저장 (React useState 느낌)
+      data() {
+        return {
+          name: "홍길동",
+          age: 20
+        };
+      }
+    }).mount("#app");
+
+  </script>
+
+</body>
+</html>

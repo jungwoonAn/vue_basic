@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>Vue 계산기</title>
+
+  <!-- Vue CDN -->
+  <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+</head>
+<body>
+
+  <div id="app">
+
+    <h2>간단 계산기</h2>
+
+    <!-- 숫자 입력 -->
+    <input type="number" v-model.number="num1">
+    <input type="number" v-model.number="num2">
+
+    <br><br>
+
+    <!-- 버튼 클릭 -->
+    <button @click="op='+'">+</button>
+    <button @click="op='-'">-</button>
+    <button @click="op='*'">*</button>
+    <button @click="op='/'">/</button>
+
+    <br><br>
+
+    <!-- 현재 연산 -->
+    <p>{{ num1 }} {{ op }} {{ num2 }}</p>
+
+    <!-- 결과 -->
+    <h3>결과: {{ result }}</h3>
+
+  </div>
+
+  <script>
+    const { createApp } = Vue;
+
+    createApp({
+      data() {
+        return {
+          num1: 0,
+          num2: 0,
+          op: '+'   // 기본 연산
+        };
+      },
+      computed: {
+        result() {
+          if (this.op === '+') return this.num1 + this.num2;
+          if (this.op === '-') return this.num1 - this.num2;
+          if (this.op === '*') return this.num1 * this.num2;
+          if (this.op === '/') return this.num2 !== 0 ? this.num1 / this.num2 : 0;
+        }
+      }
+    }).mount("#app");
+
+  </script>
+
+</body>
+</html>

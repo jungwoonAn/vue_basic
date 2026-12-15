@@ -1,0 +1,46 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>Vue 클릭 이벤트</title>
+
+  <!-- Vue CDN -->
+  <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+</head>
+<body>
+
+  <div id="app">
+
+    <h2>클릭 이벤트</h2>
+
+    <!-- 1. 버튼 클릭 시 함수 실행 -->
+    <button @click="countUp">클릭</button>
+
+    <!-- 2. 값 출력 -->
+    <p>클릭 횟수: {{ count }}</p>
+
+  </div>
+
+  <script>
+    const { createApp } = Vue;
+
+    createApp({
+      // 3. 데이터
+      data() {
+        return {
+          count: 0
+        };
+      },
+      // 4. 함수 (이벤트 처리)
+      methods: {
+        countUp() {
+          this.count++;  // 클릭하면 값 증가
+        }
+      }
+    }).mount("#app");
+
+  </script>
+
+</body>
+</html>

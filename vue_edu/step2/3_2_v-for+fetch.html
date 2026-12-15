@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Vue fetch + v-for</title>
+
+  <!-- Vue CDN -->
+  <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+</head>
+
+<body>
+
+  <div id="app">
+
+    <h2>상품 목록</h2>
+
+    <!-- 1. v-for : 데이터 반복 출력 -->
+    <ul>
+      <li v-for="item in list" :key="item.id">
+        {{ item.name }} - {{ item.price }}원
+      </li>
+    </ul>
+
+  </div>
+
+  <script>
+    const { createApp } = Vue;
+
+    createApp({
+      data() {
+        return {
+          list: []  // 2. 데이터를 담을 배열
+        };
+      },
+      mounted() {
+        // 3. fetch로 JSON 데이터 가져오기
+        fetch("https://dino-21.github.io/Vue_0408/banchan.json")
+          .then(res => res.json())
+          .then(data => {
+            this.list = data; // 4. 값 넣으면 화면 자동 출력
+          });
+      }
+    }).mount("#app");
+
+  </script>
+
+</body>
+</html>

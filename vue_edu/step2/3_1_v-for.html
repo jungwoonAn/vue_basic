@@ -1,0 +1,41 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>Vue v-for 예제</title>
+
+  <!-- Vue CDN -->
+  <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+</head>
+<body>
+
+  <div id="app">
+
+    <h2>과일 목록</h2>
+
+    <!-- 1. v-for : 배열 반복 -->
+    <ul>
+      <li v-for="fruit in fruits" :key="fruit">
+        {{ fruit }}
+      </li>
+    </ul>
+
+  </div>
+
+  <script>
+    const { createApp } = Vue;
+
+    createApp({
+      // 2. 배열 데이터
+      data() {
+        return {
+          fruits: ["사과", "바나나", "포도"]
+        };
+      }
+    }).mount("#app");
+
+  </script>
+
+</body>
+</html>

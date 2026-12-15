@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>computed 예제</title>
+
+  <!-- Vue CDN -->
+  <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+</head>
+<body>
+
+  <div id="app">
+
+    <h2>computed 계산</h2>
+
+    <!-- 입력 -->
+    <input type="number" v-model.number="num1">
+    <input type="number" v-model.number="num2">
+
+    <!-- 계산 결과 -->
+    <h3>결과: {{ sum }}</h3>
+
+  </div>
+
+  <script>
+    const { createApp } = Vue;
+
+    createApp({
+      data() {
+        return {
+          num1: 0,
+          num2: 0
+        };
+      },
+      // computed : 계산 전용 영역
+      computed: {
+        sum() {
+          return this.num1 + this.num2;
+        }
+      }
+    }).mount("#app");
+
+  </script>
+
+</body>
+</html>

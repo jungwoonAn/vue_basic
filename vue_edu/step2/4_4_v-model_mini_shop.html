@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>Vue 미니 쇼핑몰</title>
+
+  <!-- Vue CDN -->
+  <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "맑은 고딕", sans-serif;
+      padding: 20px;
+    }
+
+    h2 {
+      margin-bottom: 20px;
+    }
+
+    .top-box {
+      margin-bottom: 20px;
+    }
+
+    input {
+      padding: 8px;
+      width: 250px;
+      margin-right: 10px;
+    }
+
+    button {
+      padding: 8px 12px;
+      margin-right: 5px;
+      cursor: pointer;
+    }
+
+    .product-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .card {
+      width: 220px;
+      border: 1px solid #ccc;
+      padding: 10px;
+    }
+
+    .card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+
+    .card h4 {
+      margin: 10px 0 5px;
+      font-size: 18px;
+    }
+
+    .card p {
+      margin: 5px 0;
+      color: #555;
+      font-size: 14px;
+    }
+
+    .price {
+      font-weight: bold;
+      color: #000;
+    }
+
+    .cart-box {
+      margin-top: 30px;
+      padding: 15px;
+      border: 1px solid #999;
+      background-color: #f8f8f8;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="app">
+    <h2>집반찬 미니 쇼핑몰</h2>
+
+    <!-- 검색 / 정렬 -->
+    <div class="top-box">
+      <!-- v-model : 입력값과 data 연결 -->
+      <input type="text" v-model="keyword" placeholder="상품명 검색">
+
+      <!-- @click : 버튼 클릭 시 정렬 방식 변경 -->
+      <button @click="sortType = 'low'">낮은 가격순</button>
+      <button @click="sortType = 'high'">높은 가격순</button>
+      <button @click="sortType = ''">기본순</button>
+    </div>
+
+    <!-- 상품 목록 -->
+    <div class="product-wrap">
+      <!-- v-for : 배열 반복 -->
+      <div class="card" v-for="item in filteredList" :key="item.id">
+        <!-- v-bind(:src) : 이미지 경로 연결 -->
+        <img :src="item.main_img" :alt="item.name">
+
+        <h4>{{ item.name }}</h4>
+        <p>{{ item.description }}</p>
+        <p class="price">{{ item.price }}원</p>
+
+        <!-- @click : 장바구니 담기 -->
+        <button @click="addCart(item)">담기</button>
+      </div>
+    </div>
+
+    <!-- 장바구니 -->
+    <div class="cart-box">
+      <h3>장바구니</h3>
+      <p>담은 개수 : {{ cart.length }}개</p>
+      <p>총 금액 : {{ totalPrice }}원</p>
+
+      <ul>
+        <li v-for="cartItem in cart" :key="cartItem.cartId">
+          {{ cartItem.name }} - {{ cartItem.price }}원
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <script>
+    const { createApp } = Vue;
+
+    createApp({
+      data() {
+        return {
+          list: [],        // fetch로 가져온 상품 목록
+          keyword: "",     // 검색어
+          sortType: "",    // 정렬 방식
+          cart: [],        // 장바구니
+          cartNum: 1       // 장바구니 고유 번호
+        };
+      },
+      mounted() {
+        // mounted : 화면 시작 시 데이터 가져오기
+        fetch("https://dino-21.github.io/Vue_0408/banchan.json")
+          .then(res => res.json())
+          .then(data => {
+            this.list = data;
+          })
+          .catch(err => {
+            console.error("데이터 불러오기 실패:", err);
+          });
+      },
+      methods: {
+        // 장바구니 담기
+        addCart(item) {
+          this.cart.push({
+            cartId: this.cartNum++,
+            name: item.name,
+            price: Number(item.price)
+          });
+        }
+      },
+      computed: {
+        // 검색 + 정렬 처리
+        filteredList() {
+          let result = this.list.filter(item =>
+            item.name.includes(this.keyword)
+          );
+
+          if (this.sortType === "low") {
+            result.sort((a, b) => Number(a.price) - Number(b.price));
+          } else if (this.sortType === "high") {
+            result.sort((a, b) => Number(b.price) - Number(a.price));
+          }
+
+          return result;
+        },
+        // 장바구니 총 금액 계산
+        totalPrice() {
+          return this.cart.reduce((sum, item) => sum + item.price, 0);
+        }
+      }
+    }).mount("#app");
+  </script>
+
+</body>
+</html>

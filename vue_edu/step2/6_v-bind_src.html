@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>Vue v-bind 예제</title>
+
+  <!-- Vue CDN -->
+  <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+</head>
+<body>
+
+  <div id="app">
+
+    <h2>이미지 변경</h2>
+
+    <!-- 1. :src → data와 연결 -->
+    <img :src="imgUrl" width="200">
+
+    <br><br>
+
+    <!-- 2. 버튼 클릭 시 이미지 변경 -->
+    <button @click="changeImg">이미지 변경</button>
+
+  </div>
+
+  <script>
+    const { createApp } = Vue;
+
+    createApp({
+      data() {
+        return {
+          // 3. 초기 이미지
+          imgUrl: "img/dog.jpg"
+        };
+      },
+      methods: {
+        // 4. 이미지 변경 함수
+        changeImg() {
+          this.imgUrl = "img/cat.jpg";
+        }
+      }
+    }).mount("#app");
+
+  </script>
+
+</body>
+</html>
