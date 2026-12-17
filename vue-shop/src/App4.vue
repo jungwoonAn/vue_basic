@@ -4,6 +4,6 @@ const items = ["사과", "바나나", "딸기"]
 
 <template>
   <ul>
-    <li v-for="item in items">{{ item }}</li>
+    <li v-for="item in items" :key="item">{{ item }}</li>
   </ul>
 </template>
